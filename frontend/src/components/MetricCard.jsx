@@ -1,7 +1,3 @@
-/**
- * MetricCard — displays a single KPI with icon, label, and value.
- * Used in the factory summary row at the top of the dashboard.
- */
 const MetricCard = ({ icon, label, value, unit = '', color = 'brand', trend }) => {
     const colorMap = {
         brand: 'from-brand-600/20 to-brand-800/10 border-brand-600/30 text-brand-400',
@@ -10,7 +6,6 @@ const MetricCard = ({ icon, label, value, unit = '', color = 'brand', trend }) =
         rose: 'from-rose-600/20 to-rose-800/10 border-rose-600/30 text-rose-400',
     };
     const cls = colorMap[color] || colorMap.brand;
-
     return (
         <div
             className={`glass-card bg-gradient-to-br ${cls} p-6 animate-slide-up flex flex-col gap-3 hover:scale-[1.02] transition-transform duration-200`}
@@ -38,5 +33,4 @@ const MetricCard = ({ icon, label, value, unit = '', color = 'brand', trend }) =
         </div>
     );
 };
-
 export default MetricCard;

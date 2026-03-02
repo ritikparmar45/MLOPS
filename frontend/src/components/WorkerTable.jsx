@@ -1,5 +1,4 @@
 import { useState } from 'react';
-
 const WORKER_NAMES = {
     W1: 'Alice Johnson',
     W2: 'Bob Martinez',
@@ -8,10 +7,6 @@ const WORKER_NAMES = {
     W5: 'Eva Patel',
     W6: 'Frank Okafor',
 };
-
-/**
- * Utilization badge with color based on percentage
- */
 const UtilBadge = ({ pct }) => {
     const color =
         pct >= 80 ? 'bg-emerald-500/20 text-emerald-400' :
@@ -24,13 +19,8 @@ const UtilBadge = ({ pct }) => {
         </span>
     );
 };
-
-/**
- * WorkerTable — renders worker metrics with filter dropdown.
- */
 const WorkerTable = ({ workers = [], filterWorker, onFilterChange }) => {
     const filtered = filterWorker ? workers.filter((w) => w.worker_id === filterWorker) : workers;
-
     return (
         <div className="glass-card animate-fade-in">
             <div className="p-5 flex items-center justify-between border-b border-surface-border">
@@ -54,7 +44,6 @@ const WorkerTable = ({ workers = [], filterWorker, onFilterChange }) => {
                     ))}
                 </select>
             </div>
-
             <div className="overflow-x-auto">
                 {filtered.length === 0 ? (
                     <div className="p-10 text-center text-slate-500">No data available</div>
@@ -99,5 +88,4 @@ const WorkerTable = ({ workers = [], filterWorker, onFilterChange }) => {
         </div>
     );
 };
-
 export default WorkerTable;

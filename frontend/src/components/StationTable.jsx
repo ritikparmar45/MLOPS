@@ -1,6 +1,3 @@
-/**
- * StationTable — renders workstation metrics with filter dropdown.
- */
 const UtilBadge = ({ pct }) => {
     const color =
         pct >= 80 ? 'bg-emerald-500/20 text-emerald-400' :
@@ -13,7 +10,6 @@ const UtilBadge = ({ pct }) => {
         </span>
     );
 };
-
 const STATION_ICONS = { S1: '🔧', S2: '⚙️', S3: '🔍', S4: '📦', S5: '🔥', S6: '📋' };
 const STATION_NAMES = {
     S1: 'Assembly Line A',
@@ -23,12 +19,10 @@ const STATION_NAMES = {
     S5: 'Welding Bay',
     S6: 'Inspection Desk',
 };
-
 const StationTable = ({ workstations = [], filterStation, onFilterChange }) => {
     const filtered = filterStation
         ? workstations.filter((s) => s.workstation_id === filterStation)
         : workstations;
-
     return (
         <div className="glass-card animate-fade-in">
             <div className="p-5 flex items-center justify-between border-b border-surface-border">
@@ -52,7 +46,6 @@ const StationTable = ({ workstations = [], filterStation, onFilterChange }) => {
                     ))}
                 </select>
             </div>
-
             <div className="overflow-x-auto">
                 {filtered.length === 0 ? (
                     <div className="p-10 text-center text-slate-500">No data available</div>
@@ -96,5 +89,4 @@ const StationTable = ({ workstations = [], filterStation, onFilterChange }) => {
         </div>
     );
 };
-
 export default StationTable;

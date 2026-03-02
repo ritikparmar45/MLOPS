@@ -1,6 +1,4 @@
 const { getWorkerMetrics, getWorkstationMetrics, getFactoryMetrics } = require('../services/metricsService');
-
-// GET /api/metrics/workers
 const getAllWorkerMetrics = async (req, res, next) => {
     try {
         const metrics = await getWorkerMetrics();
@@ -9,8 +7,6 @@ const getAllWorkerMetrics = async (req, res, next) => {
         next(err);
     }
 };
-
-// GET /api/metrics/workers/:id
 const getSingleWorkerMetrics = async (req, res, next) => {
     try {
         const metrics = await getWorkerMetrics(req.params.id);
@@ -22,8 +18,6 @@ const getSingleWorkerMetrics = async (req, res, next) => {
         next(err);
     }
 };
-
-// GET /api/metrics/workstations
 const getAllWorkstationMetrics = async (req, res, next) => {
     try {
         const metrics = await getWorkstationMetrics();
@@ -32,8 +26,6 @@ const getAllWorkstationMetrics = async (req, res, next) => {
         next(err);
     }
 };
-
-// GET /api/metrics/workstations/:id
 const getSingleWorkstationMetrics = async (req, res, next) => {
     try {
         const metrics = await getWorkstationMetrics(req.params.id);
@@ -45,8 +37,6 @@ const getSingleWorkstationMetrics = async (req, res, next) => {
         next(err);
     }
 };
-
-// GET /api/metrics/factory
 const getFactory = async (req, res, next) => {
     try {
         const metrics = await getFactoryMetrics();
@@ -55,7 +45,6 @@ const getFactory = async (req, res, next) => {
         next(err);
     }
 };
-
 module.exports = {
     getAllWorkerMetrics,
     getSingleWorkerMetrics,

@@ -1,9 +1,4 @@
 const mongoose = require('mongoose');
-
-/**
- * Workstation Model
- * Represents a physical workstation in the factory monitored by AI cameras.
- */
 const workstationSchema = new mongoose.Schema(
     {
         station_id: {
@@ -20,5 +15,4 @@ const workstationSchema = new mongoose.Schema(
     },
     { timestamps: true }
 );
-
 module.exports = mongoose.model('Workstation', workstationSchema);

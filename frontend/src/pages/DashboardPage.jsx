@@ -4,19 +4,12 @@ import MetricCard from '../components/MetricCard';
 import WorkerTable from '../components/WorkerTable';
 import StationTable from '../components/StationTable';
 import { seedDatabase } from '../services/api';
-
-/**
- * DashboardPage — the main view of the AI Worker Productivity Dashboard.
- * Shows factory summary cards, worker table, and workstation table.
- * Auto-refreshes every 30 seconds via the useMetrics hook.
- */
 const DashboardPage = () => {
     const { factory, workers, workstations, loading, error, refresh, lastUpdated } = useMetrics();
     const [filterWorker, setFilterWorker] = useState(null);
     const [filterStation, setFilterStation] = useState(null);
     const [seeding, setSeeding] = useState(false);
     const [seedMsg, setSeedMsg] = useState(null);
-
     const handleSeed = async () => {
         setSeeding(true);
         setSeedMsg(null);
@@ -30,10 +23,9 @@ const DashboardPage = () => {
             setSeeding(false);
         }
     };
-
     return (
         <div className="min-h-screen bg-surface">
-            {/* Header */}
+            {}
             <header className="border-b border-surface-border bg-surface-card/60 backdrop-blur sticky top-0 z-30">
                 <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
                     <div className="flex items-center gap-4">
@@ -47,7 +39,6 @@ const DashboardPage = () => {
                             <p className="text-xs text-slate-500">Factory Floor · Real-time Analytics</p>
                         </div>
                     </div>
-
                     <div className="flex items-center gap-3">
                         {lastUpdated && (
                             <span className="text-xs text-slate-500 hidden sm:block">
@@ -73,8 +64,7 @@ const DashboardPage = () => {
                     </div>
                 </div>
             </header>
-
-            {/* Seed message banner */}
+            {}
             {seedMsg && (
                 <div
                     className={`mx-6 mt-4 max-w-7xl mx-auto px-6 py-3 rounded-xl text-sm font-medium animate-slide-up ${seedMsg.type === 'success'
@@ -85,16 +75,14 @@ const DashboardPage = () => {
                     {seedMsg.text}
                 </div>
             )}
-
             <main className="max-w-7xl mx-auto px-6 py-8 space-y-8">
-                {/* Error state */}
+                {}
                 {error && (
                     <div className="glass-card p-6 border-rose-600/30 bg-rose-600/10 text-rose-400 text-sm animate-fade-in">
                         ⚠️ {error} — Make sure the backend is running and data is seeded.
                     </div>
                 )}
-
-                {/* Loading skeleton */}
+                {}
                 {loading && !factory && (
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                         {[...Array(4)].map((_, i) => (
@@ -102,8 +90,7 @@ const DashboardPage = () => {
                         ))}
                     </div>
                 )}
-
-                {/* ─── Factory Summary Cards ─── */}
+                {}
                 {factory && (
                     <section>
                         <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-4">
@@ -141,8 +128,7 @@ const DashboardPage = () => {
                         </div>
                     </section>
                 )}
-
-                {/* ─── Live Status Bar ─── */}
+                {}
                 <div className="flex items-center gap-2 text-xs text-slate-500">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-slow" />
                     <span>Auto-refreshing every 30s</span>
@@ -155,8 +141,7 @@ const DashboardPage = () => {
                         </>
                     )}
                 </div>
-
-                {/* ─── Worker Table ─── */}
+                {}
                 <section>
                     <WorkerTable
                         workers={workers}
@@ -164,8 +149,7 @@ const DashboardPage = () => {
                         onFilterChange={setFilterWorker}
                     />
                 </section>
-
-                {/* ─── Workstation Table ─── */}
+                {}
                 <section>
                     <StationTable
                         workstations={workstations}
@@ -174,13 +158,11 @@ const DashboardPage = () => {
                     />
                 </section>
             </main>
-
-            {/* Footer */}
+            {}
             <footer className="border-t border-surface-border mt-16 py-6 text-center text-xs text-slate-600">
                 AI-Powered Worker Productivity Dashboard · Built with MERN stack · Data refreshes every 30s
             </footer>
         </div>
     );
 };
-
 export default DashboardPage;
